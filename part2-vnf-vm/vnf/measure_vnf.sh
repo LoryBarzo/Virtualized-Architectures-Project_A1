@@ -69,6 +69,8 @@ wait_for_recovery() {
 }
 
 for run in $(seq 1 "$RUN_COUNT"); do
+    # Prevent systemd's start limit from blocking repeated crash-recovery runs.
+    systemctl reset-failed haproxy
     startup_start=$(now_ms)
     systemctl restart haproxy
 
