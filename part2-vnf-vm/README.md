@@ -13,9 +13,27 @@ This part deploys HAProxy as a virtual network function (VNF) on an Ubuntu VM. H
   sudo apt-get install -y curl
   ```
 
+## Find and verify the backend IP
+
+On the backend VM, find its IP address:
+
+```bash
+hostname -I
+```
+
+Choose the address on the network that the VNF VM can reach (not `127.0.0.1`). On the VNF VM, verify that both backend instances respond before configuring HAProxy. Replace the example address with the backend VM's IP:
+
+```bash
+BACKEND_IP=192.168.1.50
+curl -i "http://${BACKEND_IP}:8001/health"
+curl -i "http://${BACKEND_IP}:8002/health"
+```
+
+Both requests should return HTTP `200`. If they fail, check that the backend instances are running and that the backend VM's firewall allows traffic on ports `8001` and `8002`.
+
 ## Configure and install HAProxy
 
-From the repository root, edit [`vnf/haproxy.cfg`](vnf/haproxy.cfg) and replace `BACKEND_IP` with the backend VM's IP address. The same address is used for both backend instances.
+From the repository root, edit [`vnf/haproxy.cfg`](vnf/haproxy.cfg) and replace `BACKEND_IP` with the IP address verified above. The same address is used for both backend instances.
 
 Then install and start HAProxy:
 
@@ -53,5 +71,4 @@ Results are written to [`vnf/results/vnf_results.csv`](vnf/results/vnf_results.c
 | `startup_ms` | Time from the HAProxy restart request until `/health` returns HTTP `200` |
 | `recovery_ms` | Time from killing the HAProxy process until a new process is running and `/health` returns HTTP `200` |
 
-The CSV is overwritten when a new benchmark starts. 
-```
+The CSV is overwritten when a new benchmark starts.
