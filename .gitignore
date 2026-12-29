@@ -1,0 +1,8 @@
+# Python virtual environments
+.venv/
+venv/
+part1-backend-traffic/venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
