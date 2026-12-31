@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: haproxy-config
+data:
+  haproxy.cfg: |
+    global
+        log stdout format raw local0
+
+    defaults
+        log global
+        mode http
+        option httplog
+        timeout connect 5s
+        timeout client 30s
+        timeout server 30s
+
+    frontend cnf_frontend
+        bind *:8080
+        default_backend backend_servers
+
+    backend backend_servers
+        balance roundrobin
+        option httpchk GET /health
+        # Set both servers to the Part 1 VM address before deployment.
+        server backend1 BACKEND_IP:8001 check inter 2s fall 3 rise 2
+        server backend2 BACKEND_IP:8002 check inter 2s fall 3 rise 2

@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: haproxy
+spec:
+  podSelector:
+    matchLabels:
+      app: haproxy
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # NodePort 30080 forwards to the Pod's HTTP listener.
+    - ports:
+        - protocol: TCP
+          port: 8080
+  egress:
+    - to:
+        - ipBlock:
+            # Replace BACKEND_IP with the same IPv4 address as in configmap.yaml.
+            cidr: BACKEND_IP/32
+      ports:
+        - protocol: TCP
+          port: 8001
+        - protocol: TCP
+          port: 8002
