@@ -53,6 +53,34 @@ curl -i http://localhost:8080/health
 
 The health check can fail if the backend is unavailable, the address in `haproxy.cfg` is incorrect, or the backend VM's firewall blocks ports `8001` or `8002`.
 
+## Test the nftables firewall
+
+The nftables script applies temporary rules on the VNF VM. It allows inbound SSH (port `22` by default) and HAProxy (`8080`), and outbound connections to the backend IP on ports `8001` and `8002`. Other new inbound and outbound connections are blocked. The rules are removed on reboot.
+
+From the repository root, run the script with the same backend IP used in `haproxy.cfg`:
+
+```bash
+cd part2-vnf-vm/nftables
+sudo bash setup_nftables.sh 192.168.1.50
+```
+
+Replace `192.168.1.50` with the reachable backend IP. To use a non-default SSH port, pass it as a second argument. If nftables is not installed, install it with `sudo apt install nftables`. The script stops if UFW is active; do not disable UFW remotely unless you have confirmed your SSH access will remain available.
+
+Check that the rules are loaded and both the backends and HAProxy still respond:
+
+```bash
+sudo nft list table inet vnf_test
+curl -i http://192.168.1.50:8001/health
+curl -i http://192.168.1.50:8002/health
+curl -i http://localhost:8080/health
+```
+
+Replace the example IP in both backend checks. To remove the temporary rules before rebooting:
+
+```bash
+sudo nft delete table inet vnf_test
+```
+
 ## Measure startup and crash recovery
 
 Run the benchmark from the `vnf` directory:
