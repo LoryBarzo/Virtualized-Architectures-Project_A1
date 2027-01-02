@@ -64,7 +64,22 @@ cd part2-vnf-vm/nftables
 sudo bash setup_nftables.sh 192.168.1.50
 ```
 
-Replace `192.168.1.50` with the reachable backend IP. To use a non-default SSH port, pass it as a second argument. If nftables is not installed, install it with `sudo apt install nftables`. The script stops if UFW is active; do not disable UFW remotely unless you have confirmed your SSH access will remain available.
+Replace `192.168.1.50` with the reachable backend IP. To use a non-default SSH port, pass it as a second argument. If nftables is not installed, install it with `sudo apt install nftables`.
+
+Check UFW before running the script:
+
+```bash
+sudo ufw status
+```
+
+If it reports `Status: active`, disable UFW only if this VM should use the nftables test rules. Prefer doing this from the VM console; do not risk losing remote SSH access. Then confirm it is inactive:
+
+```bash
+sudo ufw disable
+sudo ufw status
+```
+
+The script refuses to run while UFW is active and does not disable it automatically.
 
 Check that the rules are loaded and both the backends and HAProxy still respond:
 
