@@ -1,0 +1,14 @@
+{
+  "target": "cnf-on",
+  "scenario": "light",
+  "rate": 200,
+  "run": 2,
+  "requests": 6001,
+  "throughput_rps": 207.8282810502916,
+  "error_pct": 0,
+  "dropped": 0,
+  "med_ms": 0.922868,
+  "p95_ms": 1.656078,
+  "p99_ms": 2.213294,
+  "max_ms": 4.751265
+}

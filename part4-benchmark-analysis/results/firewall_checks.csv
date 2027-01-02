@@ -1,0 +1,15 @@
+setup,firewall,check,expected,result
+vnf,off,in: client to HAProxy (8080),open,open
+vnf,off,in: client to test port 9999,open,open
+vnf,off,out: VM to backend port 8001,open,open
+vnf,off,out: VM to test port 9999,open,open
+vnf,on,in: client to HAProxy (8080),open,open
+vnf,on,in: client to test port 9999,blocked,blocked
+vnf,on,out: VM to backend port 8001,open,open
+vnf,on,out: VM to test port 9999,blocked,blocked
+cnf,off,in: client to HAProxy (NodePort),open,open
+cnf,off,out: pod to backend port 8001,open,open
+cnf,off,out: pod to test port 9999,open,open
+cnf,on,in: client to HAProxy (NodePort),open,open
+cnf,on,out: pod to backend port 8001,open,open
+cnf,on,out: pod to test port 9999,blocked,blocked

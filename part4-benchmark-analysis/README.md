@@ -41,8 +41,13 @@ VNF and CNF are then tested one after the other in that same VM.
 Then `bash setup_k3s.sh` installs K3s and deploys the Part 3 files (one replica), and
 `bash final_run.sh` measures baseline, VNF and CNF in one session (about 25 min).
 K3s runs without Traefik, ServiceLB and metrics-server to save RAM. The Part 3 HPA and
-NetworkPolicy are not applied: the VNF has one instance and no firewall rules either.
+NetworkPolicy are not applied in the main comparison, so both sides run one plain instance.
 HAProxy versions differ (Ubuntu package vs container image), see `results/versions.txt`.
+
+`bash firewall_test.sh` (about 15 min) tests the security side separately: the Part 2 nftables
+rules against the Part 3 NetworkPolicy. It checks what each one blocks and measures latency with
+the firewall off and on. The client runs in its own network namespace, like a separate machine,
+because the nftables rules always allow loopback traffic. Results: `results/firewall.md`.
 
 **Limitation to report:** k6, the backend and the proxy share the same CPU, so CPU and RAM
 figures include all of them. Only the difference between VNF and CNF is meaningful.
