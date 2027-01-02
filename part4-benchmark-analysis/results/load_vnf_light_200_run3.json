@@ -1,0 +1,14 @@
+{
+  "target": "vnf",
+  "scenario": "light",
+  "rate": 200,
+  "run": 3,
+  "requests": 6001,
+  "throughput_rps": 208.7101527437556,
+  "error_pct": 0,
+  "dropped": 0,
+  "med_ms": 1.004194,
+  "p95_ms": 1.482206,
+  "p99_ms": 1.78894,
+  "max_ms": 3.206057
+}

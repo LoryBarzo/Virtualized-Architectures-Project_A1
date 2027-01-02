@@ -1,0 +1,14 @@
+{
+  "target": "direct",
+  "scenario": "light",
+  "rate": 200,
+  "run": 3,
+  "requests": 6001,
+  "throughput_rps": 208.87203611039766,
+  "error_pct": 0,
+  "dropped": 0,
+  "med_ms": 0.739232,
+  "p95_ms": 1.037375,
+  "p99_ms": 1.28088,
+  "max_ms": 6.377572
+}
